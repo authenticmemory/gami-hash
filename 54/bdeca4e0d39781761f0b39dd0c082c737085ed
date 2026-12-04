@@ -1,0 +1,48 @@
+packaging/linux/nfpm.deb.yaml
+  s_edeb7ea143cb6e::t_fda97416dc2658 14
+LICENSES/OFL-1.1.txt
+  s_edeb7ea143cb6e::t_fda97416dc2658 1-43
+LICENSES/MIT.txt
+  s_edeb7ea143cb6e::t_fda97416dc2658 1-18
+frontend/package.json
+  s_edeb7ea143cb6e::t_b28ba0e861c847 4
+CONTRIBUTING.md
+  s_edeb7ea143cb6e::t_5386d3a984521b 128-130
+  s_edeb7ea143cb6e::t_5974df087feb25 3-116,119-127,136-166
+  s_edeb7ea143cb6e::t_d1b26da8987906 117-118
+  s_edeb7ea143cb6e::t_0339947f653167 1-2
+  s_edeb7ea143cb6e::t_9ddda0dc95f905 131-135
+REUSE.toml
+  s_edeb7ea143cb6e::t_81d1b66af3d392 1-35
+LICENSES/Apache-2.0.txt
+  s_edeb7ea143cb6e::t_fda97416dc2658 1-202
+NOTICE
+  s_edeb7ea143cb6e::t_d266e23cc6aa23 1-42
+packaging/linux/nfpm.rpm-fedora.yaml
+  s_edeb7ea143cb6e::t_fda97416dc2658 14
+LICENSE
+  h_10c93bba641ef0 1-202
+frontend/package-lock.json
+  s_edeb7ea143cb6e::t_ee0a35cee27d1b 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "54bdeca4e0d39781761f0b39dd0c082c737085ed",
+  "prompts": {},
+  "humans": {
+    "h_10c93bba641ef0": {
+      "author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_edeb7ea143cb6e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f9c0c0a9-9925-499a-b105-bd98b251d99d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  }
+}
