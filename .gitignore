@@ -16,3 +16,8 @@ dist/
 *.obj
 /frontend/node_modules/
 /frontend/dist/
+
+AGENTS.md 
+.agents/
+
+.DS_Store
