@@ -1,0 +1,16 @@
+frontend/package.json.md5
+  h_10c93bba641ef0 1
+frontend/wailsjs/go/models.ts
+  h_10c93bba641ef0 3-18,22,24,34,36,44-46,58-60,87,99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "11609166d34d525fa6907eeb078003f4110604c2",
+  "prompts": {},
+  "humans": {
+    "h_10c93bba641ef0": {
+      "author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  }
+}
