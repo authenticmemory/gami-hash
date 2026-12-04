@@ -1,0 +1,42 @@
+GAMI Hash (gami-hash)
+Copyright 2026 Authentic Memory gemeinnützige UG
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this software except in compliance with the License.
+A copy of the License is in the LICENSE file and at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Per-path licensing of the files in this repository is declared in
+REUSE.toml. The full text of every licence named below is in LICENSES/.
+
+Third-party material
+--------------------
+
+This product bundles the Inter typeface, in
+packaging/windows-appcontainer/assets/fonts/ and in the built frontend:
+
+    Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+Inter is licensed under the SIL Open Font License, Version 1.1.
+
+This product bundles the JetBrains Mono typeface, in
+packaging/windows-appcontainer/assets/fonts/ and in the built frontend:
+
+    Copyright 2020 The JetBrains Mono Project Authors
+    (https://github.com/JetBrains/JetBrainsMono)
+
+JetBrains Mono is licensed under the SIL Open Font License, Version 1.1.
+
+This product includes the Wails JavaScript runtime, in
+frontend/wailsjs/runtime/:
+
+    (c) Lea Anthony 2019-present (https://github.com/wailsapp/wails)
+
+The Wails runtime is licensed under the MIT License.

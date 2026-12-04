@@ -11,7 +11,7 @@ description: |
   one CSV manifest plus safety sidecars for resumable runs.
 vendor: Authentic Memory
 homepage: https://authenticmemory.org
-license: MIT
+license: Apache-2.0
 contents:
   - src: ./dist/gami-hash-linux-amd64-gui
     dst: /usr/bin/gami-hash
