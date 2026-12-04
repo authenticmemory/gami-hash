@@ -19,3 +19,8 @@ dist/
 /windows/GamiHash.Windows/bin/
 /windows/GamiHash.Windows/obj/
 /build/windows-native/payload/
+
+AGENTS.md 
+.agents/
+
+.DS_Store
