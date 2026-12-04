@@ -1,0 +1,24 @@
+LICENSE
+  h_10c93bba641ef0 2,6,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "17bc0ba719c38ff0cfeb54e4ba4ec1de12576e43",
+  "prompts": {},
+  "humans": {
+    "h_10c93bba641ef0": {
+      "author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_edeb7ea143cb6e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f9c0c0a9-9925-499a-b105-bd98b251d99d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  }
+}
