@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Authentic Memory Hashing Tool</AssemblyName>
+    <RootNamespace>GamiHash.Windows</RootNamespace>
+    <ApplicationIcon>Assets\authentic-memory.ico</ApplicationIcon>
+    <AssemblyTitle>Authentic Memory Hashing Tool</AssemblyTitle>
+    <Product>Authentic Memory Hashing Tool</Product>
+    <Company>Authentic Memory</Company>
+    <Copyright>Copyright (c) 2026 Authentic Memory</Copyright>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\authentic-memory.ico" />
+  </ItemGroup>
+</Project>

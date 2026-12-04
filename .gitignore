@@ -1,4 +1,5 @@
 dist/
+/local-release/
 
 # Build outputs, VM automation, runtime captures, and scratch screenshots are
 # disposable. Keep only the small source assets and installer inputs tracked
@@ -6,7 +7,6 @@ dist/
 /build/*
 !/build/appicon.png
 !/build/appicon-source.svg
-!/build/gami-logo.svg
 !/build/windows/
 /build/windows/*
 !/build/windows/installer/
@@ -16,6 +16,9 @@ dist/
 *.obj
 /frontend/node_modules/
 /frontend/dist/
+/windows/GamiHash.Windows/bin/
+/windows/GamiHash.Windows/obj/
+/build/windows-native/payload/
 
 AGENTS.md 
 .agents/

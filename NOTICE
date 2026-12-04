@@ -1,4 +1,4 @@
-GAMI Hash (gami-hash)
+Authentic Memory Hashing Tool (gami-hash)
 Copyright 2026 Authentic Memory gemeinnützige UG
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,20 +19,23 @@ REUSE.toml. The full text of every licence named below is in LICENSES/.
 Third-party material
 --------------------
 
-This product bundles the Inter typeface, in
-packaging/windows-appcontainer/assets/fonts/ and in the built frontend:
+This product bundles three typefaces, in
+windows/GamiHash.Windows/Assets/Fonts/ and in the built frontend. Each is
+licensed under the SIL Open Font License, Version 1.1.
+
+Inter:
 
     Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
-Inter is licensed under the SIL Open Font License, Version 1.1.
-
-This product bundles the JetBrains Mono typeface, in
-packaging/windows-appcontainer/assets/fonts/ and in the built frontend:
+JetBrains Mono:
 
     Copyright 2020 The JetBrains Mono Project Authors
     (https://github.com/JetBrains/JetBrainsMono)
 
-JetBrains Mono is licensed under the SIL Open Font License, Version 1.1.
+Raleway:
+
+    Copyright 2010 The Raleway Project Authors (impallari@gmail.com),
+    with Reserved Font Name "Raleway".
 
 This product includes the Wails JavaScript runtime, in
 frontend/wailsjs/runtime/:
