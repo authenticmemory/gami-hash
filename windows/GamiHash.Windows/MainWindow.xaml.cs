@@ -248,7 +248,7 @@ public partial class MainWindow : Window
         OpenFolderButton.Visibility = result.Canceled ? Visibility.Collapsed : Visibility.Visible;
         ResultOutputCard.Visibility = result.Canceled ? Visibility.Collapsed : Visibility.Visible;
         ResultWarning.Visibility = Visibility.Collapsed;
-        ResultInstruction.Visibility = result.Canceled ? Visibility.Collapsed : Visibility.Visible;
+        ResultInstruction.Visibility = result.Canceled || string.IsNullOrEmpty(result.Handover) ? Visibility.Collapsed : Visibility.Visible;
         ResultHomeButton.Content = "Close";
         var issues = result.FilesFailed + result.Warnings;
         var warning = !result.Canceled && issues > 0;
@@ -261,14 +261,19 @@ public partial class MainWindow : Window
         ResultSummary.Text = result.Canceled
             ? "Your progress is saved. Continue now, or close the program and continue another day: the next start will offer to pick up where you stopped."
             : $"{result.FilesHashed + result.FilesResumed:N0} files ({FormatBytes(result.BytesTotal)}) were recorded.";
-        ResultOutput.Text = result.Output;
+        ResultOutput.Text = result.Handover;
+        ResultLocalOutput.Text = result.Output;
+        ResultHandoverLabel.Visibility = string.IsNullOrEmpty(result.Handover) ? Visibility.Collapsed : Visibility.Visible;
+        ResultOutput.Visibility = string.IsNullOrEmpty(result.Handover) ? Visibility.Collapsed : Visibility.Visible;
         if (warning)
         {
             ResultWarning.Visibility = Visibility.Visible;
             var detail = string.IsNullOrWhiteSpace(result.ErrorLog)
                 ? "Details are in the report next to the result file."
                 : $"Details are in {Path.GetFileName(result.ErrorLog)} next to the result file.";
-            ResultWarningText.Text = $"{issues:N0} file{(issues == 1 ? "" : "s")} could not be read and are missing from the list. {detail} Please send it along.";
+            ResultWarningText.Text = result.FilesFailed > 0
+                ? $"{result.FilesFailed:N0} file{(result.FilesFailed == 1 ? "" : "s")} could not be read. No handover CSV was created. {detail}"
+                : $"{issues:N0} warning{(issues == 1 ? "" : "s")} recorded. {detail}";
         }
     }
 

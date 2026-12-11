@@ -122,6 +122,7 @@ type Result struct {
 	FilesTotal   int64
 	BytesTotal   int64
 	Output       string
+	Handover     string // submission CSV; empty for interrupted runs
 	ErrorLog     string // "" if no error log was written
 	Canceled     bool
 	Elapsed      time.Duration
@@ -188,6 +189,9 @@ func Validate(opts Options) (Options, error) {
 	}
 	if isWithin(opts.Output, opts.Root) {
 		return Options{}, fmt.Errorf("output file must not be inside the scanned folder")
+	}
+	if fileExists(HandoverPath(opts.Output)) {
+		return Options{}, fmt.Errorf("handover CSV already exists; choose a new output filename")
 	}
 	if di, derr := os.Stat(filepath.Dir(opts.Output)); derr != nil || !di.IsDir() {
 		return Options{}, fmt.Errorf("output folder does not exist: %s", filepath.Dir(opts.Output))
@@ -668,6 +672,12 @@ func runWithAccess(ctx context.Context, opts Options, progressFn func(Progress),
 		r.res.Canceled = true
 		r.progress(r.snapshot())
 		return r.res, nil
+	}
+	if r.res.FilesFailed == 0 {
+		if err := writeHandover(r.dest, opts.Output); err != nil {
+			return Result{}, fmt.Errorf("cannot write handover CSV: %w", err)
+		}
+		r.res.Handover = HandoverPath(opts.Output)
 	}
 
 	// Success: remove the checkpoint marker.

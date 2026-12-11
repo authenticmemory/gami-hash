@@ -50,6 +50,7 @@ export interface Result {
   FilesTotal: number;
   BytesTotal: number;
   Output: string;
+  Handover: string;
   ErrorLog: string;
   Canceled: boolean;
   Elapsed: number;

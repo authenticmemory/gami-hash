@@ -109,6 +109,7 @@ func finishRun(t i18n.T, opts engine.Options) int {
 		t.FormatInt(res.FilesHashed+res.FilesResumed),
 		t.FormatSize(res.BytesTotal),
 		res.Output,
+		res.Handover,
 		res.FilesResumed,
 		t.FormatInt(res.FilesResumed))
 	if res.FilesFailed > 0 {

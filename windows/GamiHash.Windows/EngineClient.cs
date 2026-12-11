@@ -114,5 +114,5 @@ internal sealed class EngineClient : IAsyncDisposable
 internal sealed record ResumeInspection(bool Resumable, string? Root, string? Output, long Rows, string? Error);
 internal sealed record PreflightResult(string Root, string Output, ResumeInspection Resume, bool WillResume);
 internal sealed record EngineProgress(int Phase, long FilesDone, long FilesTotal, long BytesDone, long BytesTotal);
-internal sealed record EngineResult(long FilesHashed, long FilesResumed, long FilesFailed, long Warnings, long BytesTotal, string Output, string ErrorLog, bool Canceled);
+internal sealed record EngineResult(long FilesHashed, long FilesResumed, long FilesFailed, long Warnings, long BytesTotal, string Output, string Handover, string ErrorLog, bool Canceled);
 internal sealed record EngineEvent(string Kind, EngineProgress? Progress, EngineResult? Result, string? Error);

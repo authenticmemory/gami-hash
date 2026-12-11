@@ -118,18 +118,22 @@ func (t T) CanceledText(output string) string {
 		"The next time you start the program, it will ask right away whether you want to continue. One click on \"Continue\" is all it takes."
 }
 
-func (t T) DoneText(files, size, output string, resumed int64, resumedStr string) string {
-	msg := "Done. " + files + " files (" + size + ") were recorded.\n\n" +
-		"Result file:\n" + output
+func (t T) DoneText(files, size, output, handover string, resumed int64, resumedStr string) string {
+	msg := "Done. " + files + " files (" + size + ") were recorded.\n\nLocal resume manifest:\n" + output
+	if handover != "" {
+		msg += "\n\nCSV to submit:\n" + handover
+	}
 	if resumed > 0 {
 		msg += "\n\nOf these, " + resumedStr + " files had already been recorded in the previous run."
 	}
-	msg += "\n\nPlease send the result file to " + ResultRecipientEmail() + "."
+	if handover != "" {
+		msg += "\n\nPlease send the handover CSV to " + ResultRecipientEmail() + "."
+	}
 	return msg
 }
 
 func (t T) DoneWithErrors(failed, errorLog string) string {
-	return "\n\nNote: " + failed + " files could not be read and are missing from the list. Details are in the error log:\n" + errorLog + "\nJust send the log along."
+	return "\n\nNote: " + failed + " files could not be read and are missing from the list. No handover CSV was created. Details are in the error log:\n" + errorLog
 }
 
 func (t T) DoneWithWarnings(warnings, errorLog string) string {
