@@ -30,6 +30,9 @@ cannot be read, GAMI Hash keeps the working manifest and error log and does
 not publish a submission-ready handover. Review the error log and rerun with a
 new output name after fixing the source problem.
 
-The CSV header is aligned with GAMI App's downloadable CSV sample and GAMI
-Local's example. Both importers may continue accepting older manifests for
-compatibility; the three-column handover is the default for new submissions.
+The CSV header is aligned with GAMI App's downloadable CSV and Excel samples
+and GAMI Local's example. The three-column handover is the default for new
+submissions. GAMI Local rejects the working manifest's `relative_path`,
+`size_bytes`, and `mtime_utc` columns; do not import the five-column working
+manifest there. GAMI App's bulk importer may accept other `file_hash`-based
+layouts, but that does not change the default handover format.
