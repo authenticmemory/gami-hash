@@ -33,6 +33,7 @@ export function installDemoBackendIfNeeded(): void {
       FilesTotal: totalFiles,
       BytesTotal: totalBytes,
       Output: "C:\\Users\\archiv\\Desktop\\checksums_Bestand_A_2026-09-12.csv",
+      Handover: canceled ? "" : "C:\\Users\\archiv\\Desktop\\checksums_Bestand_A_2026-09-12_handover.csv",
       ErrorLog: canceled ? "" : "C:\\Users\\archiv\\Desktop\\checksums_Bestand_A_2026-09-12_errors.log",
       Canceled: canceled,
       Elapsed: 0,

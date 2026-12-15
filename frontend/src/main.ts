@@ -328,13 +328,14 @@ function renderResult(): void {
     const issues = (finalResult?.FilesFailed ?? 0) + (finalResult?.Warnings ?? 0);
     const warning = issues > 0;
     const manifest = finalResult?.Output ?? output;
+    const handover = finalResult?.Handover ?? "";
     const errorLog = finalResult?.ErrorLog ?? "";
     const files = number.format((finalResult?.FilesHashed ?? 0) + (finalResult?.FilesResumed ?? 0));
     const size = formatBytes(finalResult?.BytesTotal ?? 0);
     const warnBlock = warning
-      ? `<div class="notice warning"><b>${number.format(issues)} file${issues === 1 ? "" : "s"} could not be read and are missing from the list.</b><span>Details are in the report next to the result file${errorLog ? `: <code>${esc(errorLog.split(/[\\/]/).pop() ?? "")}</code>` : "."} Please send it along.</span></div>`
+      ? `<div class="notice warning"><b>${(finalResult?.FilesFailed ?? 0) > 0 ? `${number.format(finalResult?.FilesFailed ?? 0)} files could not be read and are missing from the list.` : `${number.format(issues)} warnings were recorded.`}</b><span>Details are in the report next to the result file${errorLog ? `: <code>${esc(errorLog.split(/[\\/]/).pop() ?? "")}</code>` : "."}</span></div>`
       : "";
-    shell(`<section class="panel result"><div class="result-icon ${warning ? "warning" : "success"}">${warning ? "!" : "✓"}</div><h1>${heading("Done.")}</h1><p>${files} files (${size}) were recorded.</p>${warnBlock}<div class="path-card"><span>Result file</span><code>${esc(manifest)}</code></div><p>Please send the result file to ${esc(resultRecipientEmail)}.</p><div class="actions">${button("home", "Close", true)}${button("open-manifest", "Open folder")}</div></section>`);
+    shell(`<section class="panel result"><div class="result-icon ${warning ? "warning" : "success"}">${warning ? "!" : "✓"}</div><h1>${heading("Done.")}</h1><p>${files} files (${size}) were recorded.</p>${warnBlock}${handover ? `<div class="path-card"><span>CSV to submit</span><code>${esc(handover)}</code></div>` : ""}<div class="path-card"><span>Local resume manifest</span><code>${esc(manifest)}</code></div>${handover ? `<p>Please send the handover CSV to ${esc(resultRecipientEmail)}.</p>` : "<p>No handover CSV was created because some files could not be read.</p>"}<div class="actions">${button("home", "Close", true)}${button("open-manifest", "Open folder")}</div></section>`);
   }
   document.querySelector("#home")?.addEventListener("click", () => { fatalError = ""; finalResult = null; renderWelcome(); });
   document.querySelector("#resume")?.addEventListener("click", () => resumeRun());

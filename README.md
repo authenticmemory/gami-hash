@@ -1,6 +1,6 @@
 ﻿# Authentic Memory Hashing Tool (`gami-hash`)
 
-Authentic Memory Hashing Tool creates a local CSV inventory of a collection. It reads every eligible file under a selected folder, calculates its SHA-256 checksum, and writes one deterministic manifest. It does not upload files or manifests.
+Authentic Memory Hashing Tool reads every eligible file under a selected folder, calculates its SHA-256 checksum, and writes a local resume manifest plus a CSV for submission. It does not upload files or manifests.
 
 The current production release is **v1.6.0**. Windows and Ubuntu 26.04.1 acceptance passed for the `test-v1.6.1` candidates, but version 1.6.1 remains a prerelease pending a separate production decision. macOS functional acceptance passed for the same candidate commit, but that ZIP reports `gami-hash dev`; an exact-version, Developer ID signed and notarized package still requires a focused retest.
 
@@ -16,14 +16,23 @@ Windows does not package or launch Wails, WebView2, AppContainer, MSIX, a storag
 
 ## Manifest
 
+The selected output is the local resume manifest:
+
 ```text
 relative_path,size_bytes,file_hash,mtime_utc,source_record_id
 ```
 
+After a completed run, `<output-name>_handover.csv` is the file to submit:
+
+```text
+file_hash,filename,source_record_id
+```
+
 - `file_hash` is `sha256:` followed by 64 lowercase hexadecimal characters.
-- `source_record_id` equals the encoded relative path.
+- `filename` is the base filename. Unsafe filename bytes remain percent encoded using the existing manifest representation.
+- The handover `source_record_id` is empty for GAMI Hash output. An institution may fill it with its own identifier before submission. The local manifest's `source_record_id` still equals the encoded relative path for resume compatibility and must not be submitted.
 - Output is RFC 4180 CSV, UTF-8 with BOM, CRLF terminated, and deterministically sorted.
-- Absolute paths, usernames, file contents, and collection metadata are excluded.
+- The handover excludes paths, sizes, modification times, usernames, file contents, and collection metadata. Institutions may add `metadata.<key>` columns for their own data.
 
 ## Safety and recovery
 
@@ -32,6 +41,7 @@ relative_path,size_bytes,file_hash,mtime_utc,source_record_id
 - Interrupted runs can resume. Existing rows are reused only when path, size, and modification time still match; changed files are hashed again.
 - A file that changes while being read is retried once, then omitted and reported instead of receiving an unreliable checksum.
 - Unreadable files are listed in an adjacent `_errors.log`; the remaining manifest is preserved.
+- A run with unreadable files retains its local manifest and error log but produces no submission-ready handover. An interrupted run retains its checkpoint and produces no handover until resumed.
 
 ## Windows use
 

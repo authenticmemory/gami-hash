@@ -40,7 +40,7 @@ func runCLIWithIO(args []string, stdin *os.File, stdout, stderr *os.File, intera
 	quiet := fs.Bool("quiet", false, "no progress output")
 	version := fs.Bool("version", false, "print version and exit")
 	fs.Usage = func() {
-		fmt.Fprintf(stderr, `gami-hash %s — hashes every file in a folder and writes one CSV manifest.
+		fmt.Fprintf(stderr, `gami-hash %s — hashes every file in a folder and writes a local manifest plus a submission CSV.
 
 Usage:
   gami-hash --root FOLDER --output FILE.csv [--workers N] [--fresh] [--rehash-existing] [--quiet]
@@ -52,6 +52,8 @@ Quote paths that contain spaces, for example:
 
 The scanned folder is only ever read. Output columns:
   %s
+The submission CSV is <output-name>_handover.csv with columns:
+  file_hash,filename,source_record_id
 An interrupted run (Ctrl-C, crash, power loss) is resumed automatically when
 called again with the same -root and -output.
 
@@ -160,6 +162,9 @@ Flags:
 		return exitCanceled
 	}
 
+	if res.Handover != "" {
+		fmt.Fprintf(stderr, "submit: %s\n", res.Handover)
+	}
 	fmt.Fprintf(stderr, "done: %s files (%s) recorded in %s\n",
 		t.FormatInt(res.FilesHashed+res.FilesResumed), t.FormatSize(res.BytesTotal), res.Output)
 	if res.FilesResumed > 0 {

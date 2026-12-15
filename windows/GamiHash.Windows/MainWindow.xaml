@@ -160,9 +160,9 @@
             <TextBlock x:Name="ResultWarningText" Foreground="{StaticResource AccentStrong}" FontSize="13.5" TextWrapping="Wrap" />
           </Border>
           <Border x:Name="ResultOutputCard" Style="{StaticResource PathCard}" Padding="16,13" Margin="0,20">
-            <StackPanel><TextBlock Style="{StaticResource Label}" Text="RESULT FILE" /><TextBlock x:Name="ResultOutput" Style="{StaticResource PathText}" /></StackPanel>
+            <StackPanel><TextBlock x:Name="ResultHandoverLabel" Style="{StaticResource Label}" Text="CSV TO SUBMIT" /><TextBlock x:Name="ResultOutput" Style="{StaticResource PathText}" /><TextBlock Style="{StaticResource Label}" Text="LOCAL RESUME MANIFEST" Margin="0,12,0,0" /><TextBlock x:Name="ResultLocalOutput" Style="{StaticResource PathText}" /></StackPanel>
           </Border>
-          <TextBlock x:Name="ResultInstruction" Text="Please send the result file to tech@authenticmemory.org." Foreground="{StaticResource InkSoft}" FontSize="15" TextAlignment="Center" />
+          <TextBlock x:Name="ResultInstruction" Text="Please send the handover CSV to tech@authenticmemory.org." Foreground="{StaticResource InkSoft}" FontSize="15" TextAlignment="Center" />
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,28,0,0">
             <Button x:Name="ResultHomeButton" Style="{StaticResource SecondaryButton}" Click="Home_Click" Content="Close" />
             <Button x:Name="ContinueNowButton" Visibility="Collapsed" Style="{StaticResource PillButton}" Click="ContinueNow_Click" Content="Continue now" Margin="10,0,0,0" />

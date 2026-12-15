@@ -112,6 +112,32 @@ func TestBasicRun(t *testing.T) {
 	if m["sub/nested/b.dat"][2] != sha256hex("hello world\n") {
 		t.Errorf("wrong hash for nested file")
 	}
+	if res.Handover != HandoverPath(out) {
+		t.Fatalf("unexpected handover path: %q", res.Handover)
+	}
+	handoverBytes, err := os.ReadFile(res.Handover)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.HasPrefix(handoverBytes, []byte{0xef, 0xbb, 0xbf}) {
+		t.Fatal("handover is missing UTF-8 BOM")
+	}
+	handoverReader := csv.NewReader(bytes.NewReader(handoverBytes[3:]))
+	handover, err := handoverReader.ReadAll()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(handover) != 4 || !sliceEqual(handover[0], handoverHeader) {
+		t.Fatalf("unexpected handover rows: %v", handover)
+	}
+	for _, row := range handover[1:] {
+		if row[2] != "" || strings.ContainsAny(row[1], `/\\`) {
+			t.Fatalf("handover disclosed path or fabricated source ID: %v", row)
+		}
+	}
+	if handover[3][1] != "b.dat" || handover[3][0] != m["sub/nested/b.dat"][2] {
+		t.Fatalf("nested handover row is wrong: %v", handover[3])
+	}
 	// Columns: relative path uses forward slashes; size; hash; mtime UTC.
 	if m["sub/nested/b.dat"][1] != "12" {
 		t.Errorf("bad row: %v", m["sub/nested/b.dat"])
@@ -309,6 +335,9 @@ func TestUnreadableFileAndDirDoNotAbort(t *testing.T) {
 	if res.ErrorLog == "" || !fileExists(res.ErrorLog) {
 		t.Fatal("error log missing")
 	}
+	if res.Handover != "" || fileExists(HandoverPath(out)) {
+		t.Fatal("run with file errors must not publish a submission-ready handover CSV")
+	}
 	log, _ := os.ReadFile(res.ErrorLog)
 	if !strings.Contains(string(log), "secret.txt") || !strings.Contains(string(log), "baddir") {
 		t.Errorf("error log incomplete:\n%s", log)
@@ -395,6 +424,7 @@ func TestFreshRunRefusesExistingArtifacts(t *testing.T) {
 		func(out string) string { return out },
 		CheckpointPath,
 		ErrorLogPath,
+		HandoverPath,
 	} {
 		out := filepath.Join(t.TempDir(), "manifest.csv")
 		protected := existing(out)
@@ -633,6 +663,9 @@ func TestCancelKeepsCheckpointAndResumes(t *testing.T) {
 	if !fileExists(CheckpointPath(out)) {
 		t.Fatal("checkpoint must survive a cancelled run")
 	}
+	if res.Handover != "" || fileExists(HandoverPath(out)) {
+		t.Fatal("cancelled run must not publish a handover CSV")
+	}
 
 	res2, err := Run(context.Background(), Options{Root: root, Output: out}, nil)
 	if err != nil {
@@ -688,6 +721,24 @@ func TestFilesAddedBetweenRunsAreAppendedOnResume(t *testing.T) {
 	m := rowMap(readRows(t, out))
 	if m["new.txt"][2] != sha256hex("fresh") {
 		t.Fatal("new file missing or wrong")
+	}
+}
+
+func TestResumeNeverOverwritesInstitutionEditedHandover(t *testing.T) {
+	root := buildTree(t, map[string]string{"a.txt": "1"})
+	out := filepath.Join(t.TempDir(), "m.csv")
+	runFresh(t, root, out)
+	writeCheckpoint(t, out, root)
+	const edited = "institution ID must survive"
+	if err := os.WriteFile(HandoverPath(out), []byte(edited), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Run(context.Background(), Options{Root: root, Output: out}, nil); err == nil {
+		t.Fatal("resume must refuse an existing handover")
+	}
+	content, err := os.ReadFile(HandoverPath(out))
+	if err != nil || string(content) != edited {
+		t.Fatalf("existing handover changed: %q, %v", content, err)
 	}
 }
 
@@ -1018,6 +1069,11 @@ func writePartialCopy(t *testing.T, src, dst string, n int) {
 
 func writeCheckpoint(t *testing.T, output, root string) {
 	t.Helper()
+	// Most callers first complete a run, then synthesize an interrupted state.
+	// A genuine interrupted run has no published handover to collide with.
+	if err := os.Remove(HandoverPath(output)); err != nil && !errors.Is(err, os.ErrNotExist) {
+		t.Fatal(err)
+	}
 	absRoot, err := filepath.Abs(root)
 	if err != nil {
 		t.Fatal(err)

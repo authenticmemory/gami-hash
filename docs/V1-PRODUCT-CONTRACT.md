@@ -28,7 +28,9 @@ The manifest is RFC 4180 CSV with UTF-8 BOM, CRLF endings, deterministic path or
 relative_path,size_bytes,file_hash,mtime_utc,source_record_id
 ```
 
-`relative_path` uses `/`, excludes the selected root, and percent-encodes unsafe bytes and control characters. `file_hash` is `sha256:` plus 64 lowercase hexadecimal characters. `mtime_utc` is RFC 3339 UTC with available subsecond precision. `source_record_id` equals `relative_path`.
+`relative_path` uses `/`, excludes the selected root, and percent-encodes unsafe bytes and control characters. `file_hash` is `sha256:` plus 64 lowercase hexadecimal characters. `mtime_utc` is RFC 3339 UTC with available subsecond precision. In this local manifest, `source_record_id` equals `relative_path` for resume compatibility.
+
+A completed run with no file errors also produces `<output-name>_handover.csv` for submission, with the fixed header `file_hash,filename,source_record_id`. `filename` is the encoded base name without directory components. GAMI Hash leaves the handover `source_record_id` empty for the institution to fill with its own identifier if available. The handover excludes `relative_path`, `size_bytes`, and `mtime_utc`; optional institution metadata columns may be added as `metadata.<key>` before submission. Runs with file errors retain the local manifest and error log but produce no handover. Interrupted runs produce no handover until resumed.
 
 The manifest does not contain absolute paths, usernames, machine identifiers, file contents, accession numbers, or descriptive metadata.
 
