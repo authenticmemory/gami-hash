@@ -112,7 +112,8 @@ func TestBasicRun(t *testing.T) {
 	if m["sub/nested/b.dat"][2] != sha256hex("hello world\n") {
 		t.Errorf("wrong hash for nested file")
 	}
-	if res.Handover != HandoverPath(out) {
+	// Run canonicalizes the output path, which can differ from out on CI hosts.
+	if res.Handover != HandoverPath(res.Output) {
 		t.Fatalf("unexpected handover path: %q", res.Handover)
 	}
 	handoverBytes, err := os.ReadFile(res.Handover)
