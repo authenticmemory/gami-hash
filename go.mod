@@ -1,6 +1,6 @@
 module github.com/authenticmemory/gami-hash
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/ncruces/zenity v0.10.15
